@@ -25,6 +25,12 @@ RUN yarn build
 
 # Production image, copy all the files and run the app
 FROM nginx:1.31-alpine
+# deploy.sh gives the day of the build (ALPINE_FIXES_DATE). A new value makes
+# the engine run the next step again, so the image gets the Alpine security
+# fixes of that day and not those of a cached layer.
+ARG ALPINE_FIXES_DATE=""
+RUN echo "Alpine fixes of ${ALPINE_FIXES_DATE:-this build}" \
+  && apk upgrade --no-cache
 WORKDIR /opt/app
 
 RUN rm /etc/nginx/conf.d/default.conf
