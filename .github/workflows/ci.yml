@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       # Keep the tag in sync with the @playwright/test version in package.json.
-      image: mcr.microsoft.com/playwright:v1.57.0-jammy
+      image: mcr.microsoft.com/playwright:v1.65.2-jammy
     steps:
       - uses: actions/checkout@v4
       - run: yarn --frozen-lockfile
